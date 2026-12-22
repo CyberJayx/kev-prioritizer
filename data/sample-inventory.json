@@ -1,0 +1,85 @@
+{
+  "_honesty": "Synthetic inventory; EPSS values are sample/illustrative, not live EPSS.",
+  "inventory": [
+    {
+      "assetId": "edge-vpn-01",
+      "hostname": "vpn-gw-01.example.internal",
+      "cve": "CVE-2024-21887",
+      "product": "Ivanti Connect Secure",
+      "internetFacing": true,
+      "criticality": "critical",
+      "epss": 0.94,
+      "cvss": 9.1
+    },
+    {
+      "assetId": "edge-fw-01",
+      "hostname": "fw-01.example.internal",
+      "cve": "CVE-2024-3400",
+      "product": "Palo Alto PAN-OS",
+      "internetFacing": true,
+      "criticality": "critical",
+      "epss": 0.96,
+      "cvss": 10
+    },
+    {
+      "assetId": "file-xfer-01",
+      "hostname": "moveit-01.example.internal",
+      "cve": "CVE-2023-34362",
+      "product": "Progress MOVEit Transfer",
+      "internetFacing": true,
+      "criticality": "high",
+      "epss": 0.97,
+      "cvss": 9.8
+    },
+    {
+      "assetId": "app-log-01",
+      "hostname": "app-07.example.internal",
+      "cve": "CVE-2021-44228",
+      "product": "Apache Log4j2",
+      "internetFacing": false,
+      "criticality": "high",
+      "epss": 0.98,
+      "cvss": 10
+    },
+    {
+      "assetId": "wiki-01",
+      "hostname": "confluence-01.example.internal",
+      "cve": "CVE-2022-26134",
+      "product": "Atlassian Confluence",
+      "internetFacing": true,
+      "criticality": "medium",
+      "epss": 0.95,
+      "cvss": 9.8
+    },
+    {
+      "assetId": "ws-print-114",
+      "hostname": "ws-114.example.internal",
+      "cve": "CVE-2021-34527",
+      "product": "Windows Print Spooler",
+      "internetFacing": false,
+      "criticality": "low",
+      "epss": 0.72,
+      "cvss": 8.8
+    },
+    {
+      "assetId": "db-01",
+      "hostname": "db-01.example.internal",
+      "cve": "CVE-2024-99999",
+      "product": "Example Database (fictional CVE)",
+      "internetFacing": false,
+      "criticality": "critical",
+      "epss": 0.04,
+      "cvss": 7.5
+    },
+    {
+      "assetId": "ws-221",
+      "hostname": "ws-221.example.internal",
+      "cve": "CVE-2023-00001",
+      "product": "Example Office Suite (fictional CVE)",
+      "internetFacing": false,
+      "criticality": "low",
+      "epss": 0.01,
+      "cvss": 4.3
+    }
+  ]
+}

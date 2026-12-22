@@ -1,0 +1,9 @@
+assetId,hostname,cve,product,internetFacing,criticality,epss,cvss
+edge-vpn-01,vpn-gw-01.example.internal,CVE-2024-21887,Ivanti Connect Secure,true,critical,0.94,9.1
+edge-fw-01,fw-01.example.internal,CVE-2024-3400,Palo Alto PAN-OS,true,critical,0.96,10
+file-xfer-01,moveit-01.example.internal,CVE-2023-34362,Progress MOVEit Transfer,true,high,0.97,9.8
+app-log-01,app-07.example.internal,CVE-2021-44228,Apache Log4j2,false,high,0.98,10
+wiki-01,confluence-01.example.internal,CVE-2022-26134,Atlassian Confluence,true,medium,0.95,9.8
+ws-print-114,ws-114.example.internal,CVE-2021-34527,Windows Print Spooler,false,low,0.72,8.8
+db-01,db-01.example.internal,CVE-2024-99999,Example Database (fictional CVE),false,critical,0.04,7.5
+ws-221,ws-221.example.internal,CVE-2023-00001,Example Office Suite (fictional CVE),false,low,0.01,4.3

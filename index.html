@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEVStrike — CISA KEV Vulnerability Prioritizer</title>
+<meta name="description" content="KEVStrike (kev-prioritizer) by Cyberjay: rank vulnerability findings by CISA KEV presence, ransomware use, due-date pressure, EPSS-like signal, exposure and asset criticality, with explained scores and SLA dates. Bundled data is a labelled sample, not live CISA data.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="topbar">
+  <div>
+    <p class="brand-name">KEVStrike</p>
+    <p class="brand-sub">CISA KEV-driven vulnerability prioritizer · Cyberjay</p>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#queue">Remediation queue</a>
+    <a href="#method">Scoring method</a>
+    <a href="#data">Your data</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <h1>Patch what attackers are already exploiting — first.</h1>
+    <p>KEVStrike ranks asset/vulnerability findings against the CISA Known Exploited
+       Vulnerabilities (KEV) catalog. Every score is explained factor by factor, and every
+       item leaves with a priority band and an SLA date. Analysis runs entirely in this
+       browser tab; nothing is uploaded.</p>
+    <p class="banner" role="note"><strong>Sample data.</strong> The bundled KEV subset and
+       EPSS-like values are illustrative samples modelled on the real schemas — not live
+       CISA or FIRST data. Import a live KEV catalog JSON below to score against real data.</p>
+    <div class="actions">
+      <label class="btn btn-primary" for="import-inventory">Import inventory (JSON/CSV)</label>
+      <input class="visually-hidden" type="file" id="import-inventory" accept=".json,.csv,application/json,text/csv">
+      <label class="btn" for="import-kev">Import KEV catalog (JSON)</label>
+      <input class="visually-hidden" type="file" id="import-kev" accept=".json,application/json">
+      <button class="btn" id="reset" type="button">Reset to sample</button>
+      <button class="btn" id="export-json" type="button">Export queue (JSON)</button>
+      <button class="btn" id="export-csv" type="button">Export queue (CSV)</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="stats-h">
+    <h2 id="stats-h" class="visually-hidden">Summary</h2>
+    <div class="stat-grid" id="stat-grid"></div>
+  </section>
+
+  <section id="queue" aria-labelledby="queue-h">
+    <h2 id="queue-h">Ranked remediation queue</h2>
+    <div class="filters">
+      <label>Band
+        <select id="filter-band">
+          <option value="">All bands</option><option>P1</option><option>P2</option>
+          <option>P3</option><option>P4</option>
+        </select>
+      </label>
+      <label>Search
+        <input type="search" id="filter-text" placeholder="CVE, asset, product…" autocomplete="off">
+      </label>
+      <label class="check"><input type="checkbox" id="filter-kev"> KEV only</label>
+    </div>
+    <div class="table-scroll">
+      <table id="queue-table">
+        <caption class="visually-hidden">Vulnerability findings ranked by explained priority score</caption>
+      </table>
+    </div>
+    <p class="hint">Expand “Why” on any row to see each scoring factor. SLA dates honour an
+       earlier KEV due date; already-overdue KEV items are due immediately.</p>
+  </section>
+
+  <section id="method" aria-labelledby="method-h">
+    <h2 id="method-h">Scoring method (0–100)</h2>
+    <div class="card">
+      <ul class="method">
+        <li><strong>35</strong> — CVE is in the supplied KEV catalog</li>
+        <li><strong>15</strong> — KEV flags known ransomware campaign use</li>
+        <li><strong>15</strong> — KEV due-date pressure (scales to full marks at 30+ days overdue; 5 if due within 7 days)</li>
+        <li><strong>15</strong> — EPSS-like sample field (0–1 × 15)</li>
+        <li><strong>10</strong> — asset is internet-facing</li>
+        <li><strong>10</strong> — asset criticality (critical 10 · high 7 · medium 4 · low 1)</li>
+      </ul>
+      <p>Bands: <strong>P1</strong> ≥80 (3-day SLA) · <strong>P2</strong> ≥60 (7-day) ·
+         <strong>P3</strong> ≥40 (14-day) · <strong>P4</strong> &lt;40 (30-day).</p>
+    </div>
+  </section>
+
+  <section id="data" aria-labelledby="data-h">
+    <h2 id="data-h">Bring your own data</h2>
+    <div class="card">
+      <p>Inventory JSON: an array (or <code>{inventory:[…]}</code>) of
+         <code>{assetId, hostname, cve, product, internetFacing, criticality, epss, cvss}</code>.
+         CSV uses the same names as headers. KEV JSON: the live CISA feed shape
+         <code>{vulnerabilities:[…]}</code> or a plain array of KEV records.
+         Files are parsed locally and never leave this tab.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>KEVStrike · Cyberjay · Defensive, read-only prioritization. Zero dependencies, no CDN,
+     no tracking. Engine in <code>src/</code>, tested with <code>node --test</code>.
+     Serve locally with <code>python3 -m http.server 8080</code> (ES modules need http).</p>
+</footer>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
